@@ -1,0 +1,43 @@
+<div id="containerSlider">
+    <div class="slick-item"><img src="img/img1.png" alt="banner1"></div>
+    <div class="slick-item"><img src="img/img2.png" alt="banner2"></div>
+    <div class="slick-item"><img src="img/img3.png" alt="banner3"></div>
+    <div class="slick-item"><img src="img/img4.png" alt="banner4"></div>
+</div>
+
+<style>
+    #containerSlider {
+        width: 90%;
+        margin: 20px auto;
+    }
+    .slick-item img {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    /* Stop stacking during load */
+    #containerSlider:not(.slick-initialized) .slick-item:not(:first-child) {
+        display: none;
+    }
+</style>
+
+<style>
+    #containerSlider {
+        width: 90%;
+        margin: 0 auto;
+        padding-top: 20px;
+    }
+    .slick-item img {
+        width: 100%;
+        border-radius: 10px;
+        display: block;
+        height: auto;
+    }
+    /* Prevents all images from showing before JS kicks in */
+    #containerSlider:not(.slick-initialized) .slick-item:not(:first-child) {
+        display: none;
+    }
+    
+</style>

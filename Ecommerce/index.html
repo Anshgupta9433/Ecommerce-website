@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPLANE | E-COMMERCE</title>
+    
+    <link href="https://fonts.googleapis.com/css?family=Lato&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/4a3b1f73a2.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css">
+    
+    <link rel="stylesheet" href="css/content.css">
+    
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+</head>
+<body>
+
+    <div id="header-section"></div>
+    <div id="slider-section"></div>
+    <div id="content-section"></div>
+    <div id="footer-section"></div>
+
+    <script>
+        function loadSection(id, url, callback) {
+            var req = new XMLHttpRequest();
+            req.open("GET", url, true);
+            req.onreadystatechange = function() {
+                if (req.readyState == 4 && req.status == 200) {
+                    document.getElementById(id).innerHTML = req.responseText;
+                    if (callback) callback();
+                }
+            };
+            req.send(null);
+        }
+
+        // 1. Load Header
+        loadSection("header-section", "header.html");
+
+        // 2. Load Slider & Init Slick
+        loadSection("slider-section", "slider.html", function() {
+            $('#containerSlider').slick({
+                dots: true,
+                infinite: true,
+                slidesToShow: 1,
+                autoplay: true,
+                autoplaySpeed: 2000,
+                arrows: false
+            });
+        });
+
+        // 3. Load Content & THEN trigger product logic
+        loadSection("content-section", "content.html", function() {
+            // This ensures content.js runs AFTER content.html is ready
+            var script = document.createElement('script');
+            script.src = "javascript/content.js";
+            document.body.appendChild(script);
+        });
+
+        // 4. Load Footer
+        loadSection("footer-section", "footer.html");
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
+</body>
+</html>
